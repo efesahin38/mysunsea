@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Örgü Şezlong</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="overlay" onclick="toggleSidebar()"></div>
+    <header>
+    <nav class="navbar">
+      <div class="logo"><img src="my_sun/logo.jpg" alt=""></div>
+      <div class="hamburger" onclick="toggleSidebar()">☰</div>
+      <ul class="nav-links" id="sidebar">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="index.html#urunler">Ürünlerimiz</a></li>
+        <li><a href="index.html#iletisim">Bize Ulaşın</a></li>
+      </ul>
+    </nav>
+  </header>
+
+    <main>
+        <section class="urun">
+            <div class="product-container">
+                <div class="images">
+                    <img src="my_sun/örgü şezlong.png" alt="Samanyolu" class="active">
+                    <img src="my_sun/ŞEZLONG 1.JPG" alt="Foto 2">
+                     <div class="nav-arrows">
+                    <button onclick="changeImage(-1)">&lt;</button>
+                    <button onclick="changeImage(1)">&gt;</button>
+                </div>
+                </div>
+                <div class="product-description">
+                    <h2>Örgü Şezlong</h2>
+                    <p>
+
+
+Üç kademeli şezlonglarımız, el örgüsü detaylarıyla özel bir tasarım sunmaktadır. 7 mm kalınlığındaki %100 pamuk dokuma ip kullanılarak elde örülen ürünümüz, fırınlanmış kayın ağacı iskeletiyle birleşerek hem sağlam hem de şık bir görünüm kazanmıştır.
+
+Teknik Özellikler:
+- 120 kg taşıma kapasitesi
+- 50 cm oturma alanı genişliği
+- Doğal ahşap ve pamuk iplik kullanımı
+
+Bu özel tasarım, hem dayanıklılığı hem de estetik görünümü bir arada sunarak konforlu bir kullanım deneyimi vaat etmektedir.</p>
+                </div>
+               
+            </div>
+        </section>
+    </main>
+
+    
+
+    <script>
+        let currentIndex = 0;
+        const images = document.querySelectorAll('.images img');
+        const totalImages = images.length;
+
+        function changeImage(direction) {
+            currentIndex += direction;
+            if (currentIndex < 0) currentIndex = totalImages - 1;
+            if (currentIndex >= totalImages) currentIndex = 0;
+            images.forEach(img => img.classList.remove('active'));
+            images[currentIndex].classList.add('active');
+        }
+    </script>
+    <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle('show');
+        overlay.classList.toggle('show');
+      }
+    }
+
+    function smoothScroll(target, link) {
+      document.querySelector(target).scrollIntoView({ behavior: 'smooth' });
+      if (window.innerWidth <= 768) {
+        toggleSidebar(); // Toggle sidebar and overlay only on mobile
+      }
+    }
+
+    // Ensure sidebar and overlay close on resize if open on mobile
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        sidebar.classList.remove('show');
+        overlay.classList.remove('show');
+      }
+    });
+  </script>
+</body>
+</html>

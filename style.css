@@ -1,0 +1,565 @@
+/* GENEL STİLLER */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f0faff;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+  
+  position: relative;
+  min-height: 100vh;
+}
+
+/* NAVBAR */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #e0f7fa;
+  box-shadow: 0 2px 30px rgba(6, 193, 250, 0.952);
+  height: 70px;
+  overflow: hidden;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #0077b6;
+  z-index: 1001;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  display: block;
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+/* MASAÜSTÜ MENÜ */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #0077b6;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: color 0.3s;
+  padding: 0.5rem 0;
+}
+
+.nav-links a:hover {
+  color: #005f8a;
+  border-bottom: 2px solid #0077b6;
+}
+
+/* HAMBURGER MENÜ */
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  z-index: 1001;
+  color: #0077b6;
+  user-select: none;
+}
+
+/* MOBİL MENÜ */
+#sidebar {
+  display: flex;
+  gap: 1.5rem;
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 998;
+  display: none;
+}
+
+#overlay.show {
+  display: block;
+}
+
+/* HERO BÖLÜMÜ */
+.hero {
+  margin-top: 70px;
+  height: 60vh;
+  background: url('nattu-adnan-atSUvc1hMwk-unsplash.jpg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  padding: 0 1rem;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+#form-message {
+  display: none;
+  color: green;
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* ÜRÜNLER BÖLÜMÜ */
+.products {
+  padding: 4rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.products h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #0077b6;
+  font-size: 2rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 5px rgba(6, 193, 250, 0.952);
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.product-card h3 {
+  padding: 1rem;
+  text-align: center;
+  color: #0077b6;
+}
+
+.product-card a {
+  text-decoration: none;
+}
+
+/* İLETİŞİM BÖLÜMÜ */
+.contact {
+  padding: 4rem 1rem;
+  background-color: #e0f7fa;
+}
+
+.contact h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #0077b6;
+  font-size: 2rem;
+}
+
+.contact form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact input,
+.contact textarea {
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.contact textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact button {
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.contact button:hover {
+  background-color: #005f8a;
+}
+
+.social-contact {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.whatsapp-btn,
+.instagram-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.whatsapp-btn {
+  background-color: #25D366;
+  color: white;
+}
+
+.instagram-btn {
+  background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+  color: white;
+}
+
+.whatsapp-btn:hover,
+.instagram-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.whatsapp-btn img,
+.instagram-btn img {
+  width: 24px;
+  height: 24px;
+}
+
+/* ÜRÜN BÖLÜMÜ */
+.urun {
+  margin-top: 70px;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 0 auto;
+}
+
+.product-container {
+  display: flex;
+  align-items: center;
+  max-width: 1200px;
+  gap: 5rem;
+  position: relative;
+  margin-top: 20px;
+}
+
+.product-container .images {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 500px; /* Sabit genişlik */
+  height: 500px; /* Sabit yükseklik */
+  transition: transform 0.5s ease;
+  position: relative;
+  box-shadow: 0 2px 30px rgba(6, 193, 250, 0.952);
+  overflow: hidden; /* Fazla kısımları gizle */
+}
+
+.product-container .images img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Görüntüyü sabit alana sığdır */
+  object-position: center; /* Görüntüyü ortala */
+  display: none;
+}
+
+.product-container .images img.active {
+  display: block;
+}
+
+.product-description {
+  max-width: 600px;
+  min-height: 500px; /* Sabit yükseklik ile uyumlu */
+}
+
+.product-description h2 {
+  color: #0077b6;
+  margin-bottom: 1rem;
+}
+
+.product-description p {
+  color: #333;
+  line-height: 1.6;
+}
+
+/* FOTOĞRAF GEZİNTİ OKLARI */
+.product-container .nav-arrows {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  z-index: 10;
+  padding: 0 1rem;
+}
+
+.nav-arrows button {
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 11;
+}
+
+.nav-arrows button:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+
+
+
+
+/* MOBİL UYUMLULUK */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+    
+  }
+  
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -200px;
+    width: 200px;
+    height: 100vh;
+    background-color: #e0f7fa;
+    flex-direction: column;
+    padding: 3rem 1.5rem;
+    transition: right 0.3s ease;
+    z-index: 999;
+  }
+
+  .nav-links.show {
+    right: 0;
+  }
+
+  .nav-links li {
+    margin: 1rem 0;
+  }
+
+  .nav-links a {
+    font-size: 1.2rem;
+  }
+
+  .hero {
+    height: 50vh;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .products {
+    padding: 2rem 1rem;
+  }
+
+  .contact {
+    padding: 2rem 1rem;
+  }
+
+  .social-contact {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .product-container {
+    flex-direction: column;
+    align-items: center;
+    max-width: 90%;
+    margin-top: 20px;
+  }
+
+  .product-container .images {
+    width: 400px; /* Küçültülmüş sabit genişlik */
+    height: 400px; /* Küçültülmüş sabit yükseklik */
+  }
+
+  .product-description {
+    min-height: 400px; /* Uyumlu yükseklik */
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .images, .product-description {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .nav-arrows {
+    padding: 0 0.5rem;
+  }
+
+  .nav-arrows button {
+    padding: 8px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.5rem 1rem;
+  }
+
+  .logo img {
+    max-height: 80%;
+  }
+
+  .hamburger {
+    font-size: 1.5rem;
+  }
+
+  .hero {
+    height: 40vh;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .urun {
+    padding: 1rem;
+  }
+
+  .product-description h2 {
+    font-size: 1.3rem;
+  }
+
+  .product-container .images {
+    width: 300px; /* Daha küçük sabit genişlik */
+    height: 300px; /* Daha küçük sabit yükseklik */
+  }
+
+  .product-description {
+    min-height: 300px; /* Uyumlu yükseklik */
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .product-container .images img {
+    max-width: 300px;
+    object-fit: contain;
+  }
+
+  .nav-arrows button {
+    padding: 0.5rem 0.8rem;
+    font-size: 14px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    height: auto;
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+  }
+
+  .product-card h3 {
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .whatsapp-btn,
+  .instagram-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .whatsapp-btn img,
+  .instagram-btn img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Prevent horizontal scrolling */
+html, body {
+  overflow-x: hidden;
+  
+}
